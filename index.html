@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Flags Venn Diagram 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .venn-container {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            margin: 0 auto;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .circle:hover {
+            transform: scale(1.02);
+        }
+
+        .circle h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            z-index: 10;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .circle-content {
+            z-index: 10;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .flag-item {
+            margin: 5px 0;
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .flag-item:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .red-circle {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 59, 48, 0.6);
+            top: 100px;
+            left: 100px;
+            animation: hueRed 8s infinite ease-in-out;
+        }
+
+        .green-circle {
+            width: 400px;
+            height: 400px;
+            background: rgba(52, 199, 89, 0.6);
+            top: 100px;
+            left: 300px;
+            animation: hueGreen 8s infinite ease-in-out;
+        }
+
+        .blue-circle {
+            width: 400px;
+            height: 400px;
+            background: rgba(0, 122, 255, 0.6);
+            top: 100px;
+            left: 200px;
+            animation: hueBlue 8s infinite ease-in-out;
+        }
+
+        @keyframes hueRed {
+            0%, 100% {
+                filter: hue-rotate(0deg) saturate(100%);
+                box-shadow: 0 0 20px rgba(255, 59, 48, 0.5);
+            }
+            50% {
+                filter: hue-rotate(20deg) saturate(120%);
+                box-shadow: 0 0 30px rgba(255, 59, 48, 0.8);
+            }
+        }
+
+        @keyframes hueGreen {
+            0%, 100% {
+                filter: hue-rotate(0deg) saturate(100%);
+                box-shadow: 0 0 20px rgba(52, 199, 89, 0.5);
+            }
+            50% {
+                filter: hue-rotate(20deg) saturate(120%);
+                box-shadow: 0 0 30px rgba(52, 199, 89, 0.8);
+            }
+        }
+
+        @keyframes hueBlue {
+            0%, 100% {
+                filter: hue-rotate(0deg) saturate(100%);
+                box-shadow: 0 0 20px rgba(0, 122, 255, 0.5);
+            }
+            50% {
+                filter: hue-rotate(20deg) saturate(120%);
+                box-shadow: 0 0 30px rgba(0, 122, 255, 0.8);
+            }
+        }
+
+        .image-container {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            animation: imageGlow 2s infinite ease-in-out;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: hueRotate 2s infinite ease-in-out;
+        }
+
+        @keyframes imageGlow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        @keyframes hueRotate {
+            0%, 100% {
+                filter: hue-rotate(0deg) saturate(100%);
+            }
+            50% {
+                filter: hue-rotate(15deg) saturate(120%);
+            }
+        }
+
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            text-align: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .venn-container {
+                width: 100%;
+                height: 500px;
+            }
+
+            .red-circle, .green-circle, .blue-circle {
+                width: 300px;
+                height: 300px;
+            }
+
+            .red-circle {
+                top: 100px;
+                left: 50px;
+            }
+
+            .green-circle {
+                top: 100px;
+                left: 200px;
+            }
+
+            .blue-circle {
+                top: 100px;
+                left: 125px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Relationship Flags Venn Diagram 2026</h1>
+    
+    <div class="venn-container">
+        <div class="circle red-circle">
+            <h2>Red Flags</h2>
+            <div class="circle-content">
+                <div class="flag-item" data-voice="male">Ex Kinasal Kay Third Party</div>
+                <div class="flag-item" data-voice="female">May Sabit</div>
+                <div class="flag-item" data-voice="male">Bisto</div>
+                <div class="flag-item" data-voice="female">Rebound</div>
+                <div class="flag-item" data-voice="male">Hindi Makamove On Kasi May Iba</div>
+                <div class="flag-item" data-voice="female">Concubinage</div>
+                <div class="flag-item" data-voice="male">Adultery</div>
+                <div class="flag-item" data-voice="female">Polygamy</div>
+                <div class="flag-item" data-voice="male">Bigamy</div>
+                <div class="flag-item" data-voice="female">Jealous</div>
+                <div class="flag-item" data-voice="male">Break Up</div>
+                <div class="flag-item" data-voice="female">Heartaches</div>
+                <div class="flag-item" data-voice="male">Divorce</div>
+                <div class="flag-item" data-voice="female">Annulment</div>
+                <div class="flag-item" data-voice="male">Not Faithful and Disloyalty</div>
+                <div class="flag-item" data-voice="female">Rejection</div>
+                <div class="flag-item" data-voice="male">Hindi Makamove On</div>
+                <div class="flag-item" data-voice="female">Maling tao</div>
+                <div class="flag-item" data-voice="male">Immature</div>
+                <div class="flag-item" data-voice="female">Ayaw</div>
+                <div class="flag-item" data-voice="male">Napapalitan</div>
+                <div class="flag-item" data-voice="female">Temporary</div>
+                <div class="flag-item" data-voice="male">Platonic friendzones</div>
+                <div class="flag-item" data-voice="female">Iyak nagdradrama kasi may iba</div>
+            </div>
+        </div>
+        
+        <div class="circle green-circle">
+            <h2>Green Flags</h2>
+            <div class="circle-content">
+                <div class="flag-item" data-voice="male">Third Party</div>
+                <div class="flag-item" data-voice="female">Third Wheel</div>
+                <div class="flag-item" data-voice="male">Monogamy</div>
+                <div class="flag-item" data-voice="female">Open Relationship</div>
+                <div class="flag-item" data-voice="male">No Jealous</div>
+                <div class="flag-item" data-voice="female">Close Relationship</div>
+                <div class="flag-item" data-voice="male">No Marriage</div>
+                <div class="flag-item" data-voice="female">No Break Ups</div>
+                <div class="flag-item" data-voice="male">Marriage 1 is to 1 only</div>
+                <div class="flag-item" data-voice="female">No Heartaches</div>
+                <div class="flag-item" data-voice="male">No Exes</div>
+                <div class="flag-item" data-voice="female">No Divorce</div>
+                <div class="flag-item" data-voice="male">No Annulment</div>
+                <div class="flag-item" data-voice="female">No Marriage But Faithful And Loyal</div>
+                <div class="flag-item" data-voice="male">No Fool</div>
+                <div class="flag-item" data-voice="female">Bago vs. Ex</div>
+                <div class="flag-item" data-voice="male">Bagong Taon Bagong Ex</div>
+                <div class="flag-item" data-voice="female">Iwan let go pass</div>
+                <div class="flag-item" data-voice="male">Acceptance</div>
+                <div class="flag-item" data-voice="female">Move On</div>
+                <div class="flag-item" data-voice="male">Stay</div>
+                <div class="flag-item" data-voice="female">Tamang tao</div>
+                <div class="flag-item" data-voice="male">Mature</div>
+                <div class="flag-item" data-voice="female">Gusto</div>
+                <div class="flag-item" data-voice="male">Hindi Napapalitan</div>
+                <div class="flag-item" data-voice="female">Permanent</div>
+                <div class="flag-item" data-voice="male">Walang drama</div>
+            </div>
+        </div>
+        
+        <div class="circle blue-circle">
+            <h2>Utak at Puso</h2>
+            <div class="circle-content">
+                <div class="flag-item" data-voice="male">Utak</div>
+                <div class="flag-item" data-voice="female">Puso</div>
+                <div class="flag-item" data-voice="male">Committed relationships</div>
+            </div>
+        </div>
+        
+        <div class="center-text">
+            <h3>Relationship Balance</h3>
+        </div>
+        
+        <div class="image-container">
+            <img src="https://picsum.photos/seed/relationship2026/150/150.jpg" alt="Relationship Image">
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button id="maleVoice">Lalaki Boses</button>
+        <button id="femaleVoice">Babae Boses</button>
+        <button id="stopVoice">Itigil</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if browser supports speech synthesis
+            if ('speechSynthesis' in window) {
+                const flagItems = document.querySelectorAll('.flag-item');
+                const maleVoiceBtn = document.getElementById('maleVoice');
+                const femaleVoiceBtn = document.getElementById('femaleVoice');
+                const stopVoiceBtn = document.getElementById('stopVoice');
+                
+                let voices = [];
+                let currentVoice = null;
+                
+                // Load voices
+                function loadVoices() {
+                    voices = window.speechSynthesis.getVoices();
+                    // Set default voices
+                    currentVoice = voices.find(voice => voice.lang.includes('fil')) || 
+                                   voices.find(voice => voice.lang.includes('en')) || 
+                                   voices[0];
+                }
+                
+                // Load voices when available
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+                loadVoices();
+                
+                // Function to speak text
+                function speak(text, gender) {
+                    // Cancel any ongoing speech
+                    window.speechSynthesis.cancel();
+                    
+                    // Create new utterance
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    
+                    // Set voice based on gender preference
+                    if (gender === 'male') {
+                        const maleVoice = voices.find(voice => 
+                            (voice.name.includes('Male') || voice.name.includes('male')) && 
+                            (voice.lang.includes('fil') || voice.lang.includes('en'))
+                        );
+                        utterance.voice = maleVoice || currentVoice;
+                    } else if (gender === 'female') {
+                        const femaleVoice = voices.find(voice => 
+                            (voice.name.includes('Female') || voice.name.includes('female')) && 
+                            (voice.lang.includes('fil') || voice.lang.includes('en'))
+                        );
+                        utterance.voice = femaleVoice || currentVoice;
+                    } else {
+                        utterance.voice = currentVoice;
+                    }
+                    
+                    // Set language to Filipino if available, otherwise English
+                    utterance.lang = voices.find(voice => voice.lang.includes('fil')) ? 'fil-PH' : 'en-US';
+                    
+                    // Adjust speech parameters for better Tagalog pronunciation
+                    utterance.rate = 0.9;
+                    utterance.pitch = 1.0;
+                    utterance.volume = 1.0;
+                    
+                    // Speak
+                    window.speechSynthesis.speak(utterance);
+                }
+                
+                // Add click event to flag items
+                flagItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        const text = this.textContent;
+                        const voiceGender = this.getAttribute('data-voice');
+                        speak(text, voiceGender);
+                    });
+                });
+                
+                // Control buttons
+                maleVoiceBtn.addEventListener('click', function() {
+                    const randomText = flagItems[Math.floor(Math.random() * flagItems.length)].textContent;
+                    speak(randomText, 'male');
+                });
+                
+                femaleVoiceBtn.addEventListener('click', function() {
+                    const randomText = flagItems[Math.floor(Math.random() * flagItems.length)].textContent;
+                    speak(randomText, 'female');
+                });
+                
+                stopVoiceBtn.addEventListener('click', function() {
+                    window.speechSynthesis.cancel();
+                });
+            } else {
+                console.log('Speech synthesis not supported');
+                alert('Ang iyong browser ay hindi suportado ang text-to-speech feature. Gamitin ang modernong browser tulad ng Chrome, Firefox, o Edge.');
+            }
+        });
+    </script>
+</body>
+</html>
